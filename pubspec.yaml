@@ -1,7 +1,14 @@
-name: google_nav_bar
-description: A modern google style nav bar which could be use as a bottom navigation bar or tabbar, the design strictly follows the cuberto UI/UX on dribbble.
-version: 5.0.7
-homepage: https://github.com/sooxt98/google_nav_bar
+name: google_nav_bar_ce
+description: >-
+  Maintained fork of google_nav_bar. Modern Google style bottom navigation bar / tab bar for Flutter with animated tabs, no icon flicker.
+version: 5.1.0
+repository: https://github.com/Munawer-Ali/google_nav_bar_ce
+issue_tracker: https://github.com/Munawer-Ali/google_nav_bar_ce/issues
+topics:
+  - navigation
+  - bottom-navigation
+  - tabbar
+  - widget
 
 environment:
   sdk: ^3.4.0

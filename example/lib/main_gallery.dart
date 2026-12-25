@@ -1,7 +1,7 @@
 import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:line_icons/line_icons.dart';
-import 'package:google_nav_bar/google_nav_bar.dart';
+import 'package:google_nav_bar_ce/google_nav_bar.dart';
 
 void main() => runApp(MyApp());
 

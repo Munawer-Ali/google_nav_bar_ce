@@ -1,7 +1,15 @@
-# google_nav_bar
+# google_nav_bar_ce
 
+[![pub package](https://img.shields.io/pub/v/google_nav_bar_ce.svg)](https://pub.dev/packages/google_nav_bar_ce)
 
-<img src="https://forthebadge.com/images/badges/built-with-love.svg" height="28px" />&nbsp;&nbsp;<img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" height="28px" />&nbsp;&nbsp;<a href="https://pub.dev/packages/google_nav_bar"><img src="https://img.shields.io/pub/v/google_nav_bar.svg?style=for-the-badge" height="28px" /></a>
+A maintained fork of [google_nav_bar](https://pub.dev/packages/google_nav_bar) by Soo Xiao Tong, which has not been released since October 2024. Same API.
+
+**Switching from google_nav_bar:** change the dependency to `google_nav_bar_ce: ^5.1.0` and imports to `package:google_nav_bar_ce/google_nav_bar.dart`.
+
+**What's fixed in this fork**
+- No icon flicker: the active tab doesn't animate in on first build and buttons only animate when the selection changes
+- `selectedGbuttonSize` to set a fixed size for the active tab (#106 by @Vinicius-8)
+- No deprecation warnings, widget tests
 
 A modern google style nav bar for flutter.
 
@@ -17,13 +25,13 @@ Add this to your package's `pubspec.yaml` file:
 ```
 ...
 dependencies:
-  google_nav_bar: ^5.0.7
+  google_nav_bar_ce: ^5.0.7
   
 ```
 
 Now in your Dart code, you can use:
 ```
-import 'package:google_nav_bar/google_nav_bar.dart';
+import 'package:google_nav_bar_ce/google_nav_bar.dart';
 ```
 
 ## Usage
@@ -72,3 +80,15 @@ GNav(
 View the example folder
 
 There are 4 different use case included in the /example directory, go try it out!
+
+
+## FAQ
+
+**Is google_nav_bar still maintained?**
+The original package has not had a release since 2024. `google_nav_bar_ce` is a maintained fork with the same API.
+
+**google_nav_bar icon flickers when switching tabs?**
+Fixed in `google_nav_bar_ce`, buttons now start in their final state and only animate when the selection changes.
+
+**Where do I report bugs?**
+On the [issue tracker](https://github.com/Munawer-Ali/google_nav_bar_ce/issues).

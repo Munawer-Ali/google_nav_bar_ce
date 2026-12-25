@@ -83,13 +83,13 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
-  google_nav_bar:
+  google_nav_bar_ce:
     dependency: "direct main"
     description:
       path: ".."
       relative: true
     source: path
-    version: "5.0.7"
+    version: "5.1.0"
   leak_tracker:
     dependency: transitive
     description:
@@ -225,4 +225,4 @@ packages:
     version: "15.4.0"
 sdks:
   dart: ">=3.11.0-0 <4.0.0"
-  flutter: ">=3.18.0-18.0.pre.54"
+  flutter: ">=3.22.0"

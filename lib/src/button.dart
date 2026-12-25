@@ -1,7 +1,7 @@
 import 'dart:math' show pow;
 
 import 'package:flutter/material.dart';
-import 'package:google_nav_bar/google_nav_bar.dart';
+import 'package:google_nav_bar_ce/google_nav_bar.dart';
 
 class Button extends StatefulWidget {
   const Button({

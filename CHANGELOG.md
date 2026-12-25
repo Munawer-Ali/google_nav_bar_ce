@@ -1,3 +1,12 @@
+## 5.1.0
+
+First release as `google_nav_bar_ce`, a maintained fork of `google_nav_bar` 5.0.7.
+
+- Buttons start in their final state and animate only when `active` changes (fixes icon flicker).
+- `selectedGbuttonSize` for a fixed active tab size (#106 by @Vinicius-8).
+- Replaced deprecated `withOpacity`.
+- Requires Dart 3.4 / Flutter 3.22.
+
 ## 5.0.7
 * Fixed setState() called after dispose()
 * Migrated to Android embedding v2
