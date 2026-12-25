@@ -62,17 +62,32 @@ class Button extends StatefulWidget {
 }
 
 class _ButtonState extends State<Button> with TickerProviderStateMixin {
-  late bool _expanded;
   late final AnimationController expandController;
 
   @override
   void initState() {
     super.initState();
-    _expanded = widget.active!;
+    // Start in the final state, the active tab should not animate in.
+    expandController = AnimationController(
+      vsync: this,
+      duration: widget.duration,
+      value: widget.active! ? 1.0 : 0.0,
+    )..addListener(() => setState(() {}));
+  }
 
-    expandController =
-        AnimationController(vsync: this, duration: widget.duration)
-          ..addListener(() => setState(() {}));
+  @override
+  void didUpdateWidget(Button oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.duration != oldWidget.duration) {
+      expandController.duration = widget.duration;
+    }
+    if (widget.active != oldWidget.active) {
+      if (widget.active!) {
+        expandController.forward();
+      } else {
+        expandController.reverse();
+      }
+    }
   }
 
   @override
@@ -84,21 +99,16 @@ class _ButtonState extends State<Button> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    final activating = widget.active!;
     var curveValue = expandController
         .drive(CurveTween(
-            curve: _expanded ? widget.curve! : widget.curve!.flipped))
+            curve: activating ? widget.curve! : widget.curve!.flipped))
         .value;
     var _colorTween =
         ColorTween(begin: widget.iconColor, end: widget.iconActiveColor);
     var _colorTweenAnimation = _colorTween.animate(CurvedAnimation(
         parent: expandController,
-        curve: _expanded ? Curves.easeInExpo : Curves.easeOutCirc));
-
-    _expanded = !widget.active!;
-    if (_expanded)
-      expandController.reverse();
-    else
-      expandController.forward();
+        curve: activating ? Curves.easeInExpo : Curves.easeOutCirc));
 
     Widget icon = widget.leading ??
         Icon(widget.icon,
@@ -123,8 +133,8 @@ class _ButtonState extends State<Button> with TickerProviderStateMixin {
                   ? (widget.activeBorder ?? widget.border)
                   : widget.border,
               gradient: widget.gradient,
-              color: _expanded
-                  ? widget.color!.withOpacity(0)
+              color: !activating
+                  ? widget.color!.withAlpha(0)
                   : widget.debug!
                       ? Colors.red
                       : widget.gradient != null
@@ -154,7 +164,7 @@ class _ButtonState extends State<Button> with TickerProviderStateMixin {
                                         widthFactor: curveValue,
                                         child: Container(
                                           child: Opacity(
-                                              opacity: _expanded
+                                              opacity: !activating
                                                   ? pow(expandController.value,
                                                       13) as double
                                                   : expandController
