@@ -9,14 +9,6 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.13.1"
-  badges:
-    dependency: "direct main"
-    description:
-      name: badges
-      sha256: "3cca45c27524c89d16987d8839f1a069c168bace365656e8c6a35f06b5f5771a"
-      url: "https://pub.dev"
-    source: hosted
-    version: "2.0.0-nullsafety.1"
   boolean_selector:
     dependency: transitive
     description:

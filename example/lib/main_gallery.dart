@@ -1,4 +1,3 @@
-import 'package:badges/badges.dart';
 import 'package:flutter/material.dart';
 import 'package:line_icons/line_icons.dart';
 import 'package:google_nav_bar_ce/google_nav_bar.dart';
@@ -150,11 +149,9 @@ class _MyHomePageState extends State<MyHomePage> {
                         leading: selectedIndex == 1 || badge == 0
                             ? null
                             : Badge(
-                                badgeColor: Colors.red.shade100,
-                                elevation: 0,
-                                position:
-                                    BadgePosition.topEnd(top: -12, end: -12),
-                                badgeContent: Text(
+                                backgroundColor: Colors.red.shade100,
+                                offset: const Offset(12, -12),
+                                label: Text(
                                   badge.toString(),
                                   style: TextStyle(color: Colors.red.shade900),
                                 ),

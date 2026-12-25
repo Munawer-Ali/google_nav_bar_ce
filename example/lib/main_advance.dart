@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar_ce/google_nav_bar.dart';
 import 'package:line_icons/line_icons.dart';
-import 'package:badges/badges.dart';
 
 void main() => runApp(TabPage());
 
@@ -36,7 +35,6 @@ class _TabPageState extends State<TabPage> {
       home: Scaffold(
         extendBody: true,
         appBar: AppBar(
-          brightness: Brightness.light,
           title: Text(
             'GoogleNavBar',
             style: TextStyle(color: Colors.black),
@@ -100,10 +98,9 @@ class _TabPageState extends State<TabPage> {
                     leading: selectedIndex == 1 || badge == 0
                         ? null
                         : Badge(
-                            badgeColor: Colors.red.shade100,
-                            elevation: 0,
-                            position: BadgePosition.topEnd(top: -12, end: -12),
-                            badgeContent: Text(
+                            backgroundColor: Colors.red.shade100,
+                            offset: const Offset(12, -12),
+                            label: Text(
                               badge.toString(),
                               style: TextStyle(color: Colors.red.shade900),
                             ),
