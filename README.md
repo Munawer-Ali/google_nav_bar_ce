@@ -9,6 +9,8 @@ A maintained fork of [google_nav_bar](https://pub.dev/packages/google_nav_bar) b
 **What's fixed in this fork**
 - No icon flicker: the active tab doesn't animate in on first build and buttons only animate when the selection changes
 - `selectedGbuttonSize` to set a fixed size for the active tab (#106 by @Vinicius-8)
+- Long labels no longer cause "A RenderFlex overflowed" on narrow screens (#110)
+- `GButton(enabled: false)` to disable a tab, for example for guest users (#94)
 - No deprecation warnings, widget tests
 
 A modern google style nav bar for flutter.
@@ -89,6 +91,12 @@ The original package has not had a release since 2024. `google_nav_bar_ce` is a 
 
 **google_nav_bar icon flickers when switching tabs?**
 Fixed in `google_nav_bar_ce`, buttons now start in their final state and only animate when the selection changes.
+
+**GNav overflows with long tab labels. How do I fix it?**
+In `google_nav_bar_ce` the tabs share the width of the bar, so a long label shrinks its tab instead of overflowing.
+
+**How do I disable a tab in GNav?**
+Use `GButton(enabled: false, ...)`. The tab is drawn faded and tapping it does nothing.
 
 **Where do I report bugs?**
 On the [issue tracker](https://github.com/Munawer-Ali/google_nav_bar_ce/issues).

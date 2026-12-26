@@ -127,7 +127,8 @@ class _GNavState extends State<GNav> {
         child: Row(
             mainAxisAlignment: widget.mainAxisAlignment,
             children: widget.tabs
-                .map((t) => GButton(
+                .map((t) => Flexible(
+                        child: GButton(
                       textSize: widget.textSize,
                       style: widget.style,
                       key: t.key,
@@ -163,8 +164,9 @@ class _GNavState extends State<GNav> {
                       size: selectedIndex == widget.tabs.indexOf(t)
                           ? widget.selectedGbuttonSize
                           : null,
+                      enabled: t.enabled,
                       onPressed: () {
-                        if (!clickable) return;
+                        if (!clickable || !t.enabled) return;
                         setState(() {
                           selectedIndex = widget.tabs.indexOf(t);
                           clickable = false;
@@ -182,7 +184,7 @@ class _GNavState extends State<GNav> {
                           }
                         });
                       },
-                    ))
+                    )))
                 .toList()));
   }
 }

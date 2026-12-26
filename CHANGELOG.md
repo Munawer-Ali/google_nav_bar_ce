@@ -4,6 +4,8 @@ First release as `google_nav_bar_ce`, a maintained fork of `google_nav_bar` 5.0.
 
 - Buttons start in their final state and animate only when `active` changes (fixes icon flicker).
 - `selectedGbuttonSize` for a fixed active tab size (#106 by @Vinicius-8).
+- Tabs share the available width, so long labels (Russian, Portuguese, ...) no longer overflow on narrow screens (#110).
+- `GButton(enabled: false)` disables a tab: it's drawn faded and can't be selected (#94, #85).
 - Replaced deprecated `withOpacity`.
 - Requires Dart 3.4 / Flutter 3.22.
 

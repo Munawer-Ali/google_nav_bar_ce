@@ -52,6 +52,10 @@ class GButton extends StatefulWidget {
   final double? textSize;
   final Size? size;
 
+  /// Whether the tab can be selected. A disabled tab is drawn faded and
+  /// ignores taps.
+  final bool enabled;
+
   const GButton(
       {Key? key,
       this.active,
@@ -82,7 +86,8 @@ class GButton extends StatefulWidget {
       this.semanticLabel,
       this.style = GnavStyle.google,
       this.textSize,
-      this.size})
+      this.size,
+      this.enabled = true})
       : super(key: key);
 
   @override
@@ -94,7 +99,8 @@ class _GButtonState extends State<GButton> {
   Widget build(BuildContext context) {
     return Semantics(
       label: widget.semanticLabel ?? widget.text,
-      child: SizedBox(
+      enabled: widget.enabled,
+      child: _maybeDisabled(SizedBox(
         width: widget.size != null ? widget.size!.width : null,
         height: widget.size != null ? widget.size!.height : null,
         child: Button(
@@ -109,6 +115,7 @@ class _GButtonState extends State<GButton> {
           iconSize: widget.iconSize,
           active: widget.active,
           onPressed: () {
+            if (!widget.enabled) return;
             if (widget.haptic!) HapticFeedback.selectionClick();
             widget.onPressed?.call();
           },
@@ -133,7 +140,11 @@ class _GButtonState extends State<GButton> {
                 ),
           ),
         ),
-      ),
+      )),
     );
   }
+
+  Widget _maybeDisabled(Widget child) => widget.enabled
+      ? child
+      : IgnorePointer(child: Opacity(opacity: 0.38, child: child));
 }
