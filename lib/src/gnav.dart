@@ -7,61 +7,92 @@ enum GnavStyle {
   oldSchool,
 }
 
+/// A Google-style bottom navigation bar: the selected tab grows to show
+/// its label, the others show only their icon.
 class GNav extends StatefulWidget {
-  const GNav({
-    Key? key,
-    required this.tabs,
-    this.selectedIndex = 0,
-    this.onTabChange,
-    this.gap = 0,
-    this.padding = const EdgeInsets.all(25),
-    this.activeColor,
-    this.color,
-    this.rippleColor = Colors.transparent,
-    this.hoverColor = Colors.transparent,
-    this.backgroundColor = Colors.transparent,
-    this.tabBackgroundColor = Colors.transparent,
-    this.tabBorderRadius = 100.0,
-    this.iconSize,
-    this.textStyle,
-    this.curve = Curves.easeInCubic,
-    this.tabMargin = EdgeInsets.zero,
-    this.debug = false,
-    this.duration = const Duration(milliseconds: 500),
-    this.tabBorder,
-    this.tabActiveBorder,
-    this.tabShadow,
-    this.haptic = true,
-    this.tabBackgroundGradient,
-    this.mainAxisAlignment = MainAxisAlignment.spaceBetween,
-    this.style = GnavStyle.google,
-    this.textSize,
-    this.selectedGbuttonSize
-  }) : super(key: key);
+  const GNav(
+      {Key? key,
+      required this.tabs,
+      this.selectedIndex = 0,
+      this.onTabChange,
+      this.gap = 0,
+      this.padding = const EdgeInsets.all(25),
+      this.activeColor,
+      this.color,
+      this.rippleColor = Colors.transparent,
+      this.hoverColor = Colors.transparent,
+      this.backgroundColor = Colors.transparent,
+      this.tabBackgroundColor = Colors.transparent,
+      this.tabBorderRadius = 100.0,
+      this.iconSize,
+      this.textStyle,
+      this.curve = Curves.easeInCubic,
+      this.tabMargin = EdgeInsets.zero,
+      this.debug = false,
+      this.duration = const Duration(milliseconds: 500),
+      this.tabBorder,
+      this.tabActiveBorder,
+      this.tabShadow,
+      this.haptic = true,
+      this.tabBackgroundGradient,
+      this.mainAxisAlignment = MainAxisAlignment.spaceBetween,
+      this.style = GnavStyle.google,
+      this.textSize,
+      this.selectedGbuttonSize})
+      : super(key: key);
 
+  /// The tabs to show, in order.
   final List<GButton> tabs;
+
+  /// Index of the selected tab. Change it to switch tabs from code.
   final int selectedIndex;
+
+  /// Called with the new index when the user taps a tab.
   final ValueChanged<int>? onTabChange;
+
+  /// Space between the icon and the text of the active tab.
   final double gap;
+
+  /// Corner radius of the tab background.
   final double tabBorderRadius;
+
+  /// Size of the tab icons.
   final double? iconSize;
+
+  /// Icon and text color of the active tab.
   final Color? activeColor;
+
+  /// Color behind the whole bar.
   final Color backgroundColor;
+
+  /// Background color of the active tab.
   final Color tabBackgroundColor;
+
+  /// Icon color of inactive tabs.
   final Color? color;
   final Color rippleColor;
   final Color hoverColor;
+
+  /// Padding inside each tab.
   final EdgeInsetsGeometry padding;
   final EdgeInsetsGeometry tabMargin;
   final TextStyle? textStyle;
+
+  /// How long the tab switch animation takes.
   final Duration duration;
+
+  /// Curve of the tab switch animation.
   final Curve curve;
   final bool debug;
+
+  /// Whether tapping a tab gives haptic feedback.
   final bool haptic;
   final Border? tabBorder;
   final Border? tabActiveBorder;
   final List<BoxShadow>? tabShadow;
   final Gradient? tabBackgroundGradient;
+
+  /// How the tabs are spread across the bar.
   final MainAxisAlignment mainAxisAlignment;
   final GnavStyle? style;
   final double? textSize;
@@ -96,7 +127,7 @@ class _GNavState extends State<GNav> {
         child: Row(
             mainAxisAlignment: widget.mainAxisAlignment,
             children: widget.tabs
-                .map((t) => GButton(                                            
+                .map((t) => GButton(
                       textSize: widget.textSize,
                       style: widget.style,
                       key: t.key,
@@ -129,18 +160,20 @@ class _GNavState extends State<GNav> {
                       backgroundColor:
                           t.backgroundColor ?? widget.tabBackgroundColor,
                       duration: widget.duration,
-                      size: selectedIndex == widget.tabs.indexOf(t) ? widget.selectedGbuttonSize : null ,
+                      size: selectedIndex == widget.tabs.indexOf(t)
+                          ? widget.selectedGbuttonSize
+                          : null,
                       onPressed: () {
                         if (!clickable) return;
                         setState(() {
                           selectedIndex = widget.tabs.indexOf(t);
                           clickable = false;
                         });
-                
+
                         t.onPressed?.call();
-                
+
                         widget.onTabChange?.call(selectedIndex);
-                
+
                         Future.delayed(widget.duration, () {
                           if (context.mounted) {
                             setState(() {
