@@ -4,7 +4,7 @@
 
 A maintained fork of [google_nav_bar](https://pub.dev/packages/google_nav_bar) by Soo Xiao Tong, which has not been released since October 2024. Same API.
 
-**Switching from google_nav_bar:** change the dependency to `google_nav_bar_ce: ^5.1.2` and imports to `package:google_nav_bar_ce/google_nav_bar.dart`.
+**Switching from google_nav_bar:** change the dependency to `google_nav_bar_ce: ^5.1.3` and imports to `package:google_nav_bar_ce/google_nav_bar.dart`.
 
 **What's fixed in this fork**
 - No icon flicker: the active tab doesn't animate in on first build and buttons only animate when the selection changes
@@ -21,13 +21,15 @@ A modern google style nav bar for flutter.
 GoogleNavBar is a Flutter widget designed by [Aurelien Salomon](https://dribbble.com/shots/5925052-Google-Bottom-Bar-Navigation-Pattern/) and developed by [sooxt98](https://www.instagram.com/sooxt98/).
 
 
+<img src="https://raw.githubusercontent.com/Munawer-Ali/google_nav_bar_ce/main/screenshots/google_nav_bar.png" width="360" alt="GNav bottom bars in three color styles" />
+
 ## Getting Started
 
 Add this to your package's `pubspec.yaml` file:
 ```
 ...
 dependencies:
-  google_nav_bar_ce: ^5.1.2
+  google_nav_bar_ce: ^5.1.3
   
 ```
 
