@@ -46,4 +46,13 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('changing selectedIndex from outside moves the active tab (#77)',
+      (tester) async {
+    await tester.pumpWidget(_app(selected: 0));
+    await tester.pumpWidget(_app(selected: 1));
+    await tester.pumpAndSettle();
+    expect(_iconColor(tester, Icons.search), Colors.purple);
+    expect(_iconColor(tester, Icons.home), Colors.grey);
+  });
 }

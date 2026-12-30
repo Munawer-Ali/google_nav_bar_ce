@@ -84,6 +84,21 @@ View the example folder
 There are 4 different use case included in the /example directory, go try it out!
 
 
+### Changing the tab from outside the bar
+
+You don't need the bar's state or a `GlobalKey`. Keep the index in your own state and pass it as `selectedIndex`; the bar animates to it, for example when a drawer item is tapped:
+
+```dart
+GNav(
+  selectedIndex: _index,
+  onTabChange: (i) => setState(() => _index = i),
+  tabs: const [...],
+)
+
+// in the drawer
+onTap: () => setState(() => _index = 2),
+```
+
 ## FAQ
 
 **Is google_nav_bar still maintained?**
