@@ -1,7 +1,7 @@
 name: google_nav_bar_ce
 description: >-
   Maintained fork of google_nav_bar. Modern Google style bottom navigation bar / tab bar for Flutter with animated tabs, no icon flicker.
-version: 5.1.0
+version: 5.1.1
 repository: https://github.com/Munawer-Ali/google_nav_bar_ce
 issue_tracker: https://github.com/Munawer-Ali/google_nav_bar_ce/issues
 topics:

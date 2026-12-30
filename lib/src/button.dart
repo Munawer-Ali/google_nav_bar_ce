@@ -1,5 +1,6 @@
 import 'dart:math' show pow;
 
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar_ce/google_nav_bar.dart';
 

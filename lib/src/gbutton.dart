@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:google_nav_bar_ce/google_nav_bar.dart';
 
