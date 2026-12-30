@@ -4,7 +4,7 @@
 
 A maintained fork of [google_nav_bar](https://pub.dev/packages/google_nav_bar) by Soo Xiao Tong, which has not been released since October 2024. Same API.
 
-**Switching from google_nav_bar:** change the dependency to `google_nav_bar_ce: ^5.1.0` and imports to `package:google_nav_bar_ce/google_nav_bar.dart`.
+**Switching from google_nav_bar:** change the dependency to `google_nav_bar_ce: ^5.1.2` and imports to `package:google_nav_bar_ce/google_nav_bar.dart`.
 
 **What's fixed in this fork**
 - No icon flicker: the active tab doesn't animate in on first build and buttons only animate when the selection changes
@@ -27,7 +27,7 @@ Add this to your package's `pubspec.yaml` file:
 ```
 ...
 dependencies:
-  google_nav_bar_ce: ^5.0.7
+  google_nav_bar_ce: ^5.1.2
   
 ```
 
